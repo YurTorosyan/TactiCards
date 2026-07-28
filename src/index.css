@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* скрытие скроллбара */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* анимированный фон для десктопа */
+@media (min-width: 768px) {
+  .bg-app {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, #1e1b2e 0%, #0b0a12 60%);
+    overflow: hidden;
+  }
+
+  /* «звёздная» сетка */
+  .bg-app::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.03) 1px, transparent 1px),
+                      radial-gradient(circle at 70% 80%, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 80px 80px, 100px 100px;
+    animation: subtleShift 20s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* плавное движение сетки */
+  @keyframes subtleShift {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(-10px, -10px);
+    }
+  }
+
+  /* дополнительный градиентный оверлей */
+  .bg-app::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, rgba(100, 50, 200, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+/* на мобильных – обычный тёмный фон */
+@media (max-width: 767px) {
+  .bg-app {
+    background-color: #09090b; /* zinc-950 */
+  }
+}
